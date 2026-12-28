@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEMO · ¿Para cuándo puedo prometerlo?</title><style>
+*{box-sizing:border-box}body{margin:0;background:#E9EDF1;font-family:Inter,system-ui,sans-serif;color:#1F2A33}
+#app{max-width:800px;margin:auto;background:#F5F7F9;border-radius:16px;overflow:hidden;border:1px solid #CBD3DA}
+header{background:#17324A;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 16px;font-size:21px;font-weight:700}.d{background:#FBE9B8;color:#7A5A00;font-size:15px;padding:4px 10px;border-radius:20px;white-space:nowrap}
+.wrap{display:flex}nav{width:78px;flex:none;background:#21425F;color:#C9D6E2;font-size:12px;text-align:center}nav div{padding:14px 2px}nav b{display:block;font-size:22px;font-weight:400;margin-bottom:3px}nav .on{background:#2F5B82;color:#fff;font-weight:700;box-shadow:inset 4px 0 #6FD3C1}
+main{flex:1;padding:14px;min-width:0}h3{margin:0 0 10px;font-size:23px}
+.box{background:#fff;border:1px solid #D8DFE5;border-radius:10px;padding:11px 13px;margin-bottom:10px}
+.in{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}label{font-size:15px;color:#5B6773}input{display:block;width:100%;height:42px;font:700 21px Inter,sans-serif;padding:4px 9px;margin-top:3px;border:1px solid #BFC8D0;border-radius:7px;color:#1F2A33;background:#fff}
+#hero{border-radius:12px;padding:13px 16px;margin-bottom:10px;color:#fff;font-size:17px}#hero b{display:block;font-size:31px;margin:3px 0}
+.k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.k div{background:#fff;border:1px solid #D8DFE5;border-top:4px solid #2F5B82;border-radius:8px;padding:7px 10px;font-size:14px;color:#5B6773}.k b{display:block;font-size:24px;color:#1F2A33}.k .bad{border-top-color:#C0502F}.k .bad b{color:#A9391D}
+table{width:100%;border-collapse:collapse;font-size:17px}th{background:#EEF2F5;text-align:left;padding:7px 5px;color:#52606D;font-size:13px}td{padding:8px 5px;border-bottom:1px solid #E6EAEE}tr.neck td{background:#FBEAE5;color:#8E2F17}
+.g{display:flex;align-items:center;margin:7px 0;font-size:15px}.g span{width:92px}.tr{position:relative;flex:1;height:24px;background:#EDF0F3;border-radius:5px}.tr i{position:absolute;top:0;height:100%;border-radius:5px;color:#fff;font:700 14px/24px Inter;text-align:center;overflow:hidden;white-space:nowrap}.mark{position:absolute;top:-4px;bottom:-4px;border-left:3px dashed #A9391D}
+small{display:block;font-size:13px;color:#52606D;line-height:1.45}footer{background:#17324A;color:#fff;text-align:center;font-size:14px;padding:9px}
+@media(max-width:640px){nav{display:none}main{padding:10px}header{font-size:16px}.d{font-size:11px}table{font-size:14px}th{font-size:11px}#hero b{font-size:25px}.k b{font-size:19px}.k div{font-size:12px}}</style></head><body><div id="app">
+<header><span>Planta DEMO · Producción</span><span class="d">DEMO · datos ficticios</span></header>
+<div class="wrap"><nav><div><b>⌂</b>Inicio</div><div><b>☰</b>Pedidos</div><div class="on"><b>⚙</b>Producción</div><div><b>▦</b>Inventario</div><div><b>➜</b>Despachos</div></nav>
+<main><h3>¿Para cuándo puedo prometerlo?</h3>
+<div class="box in"><label>Fecha del pedido<input id="f" type="date" value="2026-12-29"></label><label>Unidades<input id="q" type="number" min="1" value="500"></label><label>El cliente pide (días hábiles)<input id="p" type="number" min="1" value="8"></label><label>Transporte (días hábiles)<input id="t" type="number" min="0" value="" placeholder="Opcional"></label></div>
+<div id="hero"></div><div class="k" id="kpi"></div>
+<div class="box"><table><thead><tr><th>ESTACIÓN</th><th>CAP./DÍA</th><th>EN COLA</th><th>DÍAS</th><th>TERMINA</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="box"><b style="font-size:15px">Ruta del lote</b><div id="gantt"></div></div>
+<small><b>Cálculo:</b> días por estación = (en cola + pedido) ÷ capacidad diaria. Se suman las estaciones y el transporte, sin contar fines de semana ni festivos de Colombia. Ejemplo simplificado.</small></main></div>
+<footer>Demo creada por Sebastián Rodríguez · Escríbeme en LinkedIn</footer></div>
+<script>
+const L=[['Corte',500,1500],['Costura',200,2000],['Empaque',400,1200]];const $=i=>document.getElementById(i);const n=v=>v.toLocaleString('es-CO');
+const H=new Set(('2026-12-25 2027-01-01 2027-01-11 2027-03-22 2027-03-25 2027-03-26 2027-05-01 2027-05-10 2027-05-31 2027-06-07 2027-07-05 2027-07-12 2027-07-20 2027-08-07 2027-08-16 2027-10-18 2027-11-01 2027-11-15 2027-12-08 2027-12-25').split(' '));
+function add(s,k){const d=new Date(s+'T12:00:00Z');while(k>0){d.setUTCDate(d.getUTCDate()+1);const w=d.getUTCDay();if(w&&w<6&&!H.has(d.toISOString().slice(0,10)))k--}return d}
+const fmt=(d,o)=>d.toLocaleDateString('es-CO',Object.assign({timeZone:'UTC'},o));
+const long={weekday:'long',day:'numeric',month:'long',year:'numeric'},short={day:'numeric',month:'short'};
+function calc(){const f=$('f').value;if(!f)return;const q=Math.min(100000,Math.max(0,Math.floor(+$('q').value||0))),p=Math.min(500,Math.max(0,Math.floor(+$('p').value||0))),t=Math.min(60,Math.max(0,Math.floor(+$('t').value||0))),hasT=$('t').value!=='';
+let acc=0;const r=L.map(([nm,c,w])=>{const d=Math.ceil((w+q)/c),ini=acc;acc+=d;return{nm,c,w,d,ini,fin:acc}});const neck=r.reduce((a,b)=>b.d>a.d?b:a);
+const total=acc+t,late=total-p,scale=Math.max(total,p);
+$('hero').style.background=late>0?'#A9391D':'#1F6A45';
+$('hero').innerHTML=`${hasT?'Fecha real de entrega':'Fecha real en que sale de planta'}<b>${fmt(add(f,total),long)}</b>El cliente la espera el ${fmt(add(f,p),long)}${hasT?'':'. Falta sumar el transporte.'}`;
+$('kpi').innerHTML=`<div>Tiempo total<b>${total} días</b>${hasT?'con transporte':'+ transporte'}</div><div class="${late>0?'bad':''}">${late>0?'Atraso':'Holgura'}<b>${Math.abs(late)} días</b>hábiles</div><div class="bad">Cuello de botella<b>${neck.nm}</b>${neck.d} días</div>`;
+$('rows').innerHTML=r.map(x=>`<tr class="${x===neck?'neck':''}"><td><b>${x.nm}</b></td><td>${n(x.c)}</td><td>${n(x.w)}</td><td><b>${x.d}</b></td><td>${fmt(add(f,x.fin),short)}</td></tr>`).join('');
+$('gantt').innerHTML=r.map(x=>`<div class="g"><span>${x.nm}</span><div class="tr"><i style="left:${x.ini/scale*100}%;width:${x.d/scale*100}%;background:${x===neck?'#C0502F':'#2F5B82'}">${x.d} d</i><div class="mark" style="left:${p/scale*100}%"></div></div></div>`).join('')+(t?`<div class="g"><span>Transporte</span><div class="tr"><i style="left:${acc/scale*100}%;width:${t/scale*100}%;background:#6B7785">${t} d</i></div></div>`:'')+`<small style="margin-left:92px;color:#A9391D">Línea punteada: fecha que pide el cliente</small>`;}
+document.querySelectorAll('input').forEach(i=>i.oninput=calc);calc();
+</script></body></html>
